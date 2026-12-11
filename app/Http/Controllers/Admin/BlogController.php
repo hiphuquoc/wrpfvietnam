@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller {
+    use \App\Http\Controllers\Admin\Concerns\BuildsBlogLanguageContext;
 
     public function __construct(BuildInsertUpdateModel $BuildInsertUpdateModel){
         $this->BuildInsertUpdateModel  = $BuildInsertUpdateModel;
@@ -113,7 +114,8 @@ class BlogController extends Controller {
             /* trang cha */
             $parents            = CategoryBlog::all();
             /* category cha */
-            return view('admin.blog.view', compact('item', 'itemSeo', 'itemSourceToCopy', 'itemSeoSourceToCopy', 'prompts', 'type', 'categories', 'tags', 'language', 'sources', 'parents', 'message'));
+            $langCtx = $this->buildBlogLanguageContext($item, $language);
+            return view('admin.blog.view', array_merge($langCtx, compact('item', 'itemSeo', 'itemSourceToCopy', 'itemSeoSourceToCopy', 'prompts', 'type', 'categories', 'tags', 'language', 'sources', 'parents', 'message')));
         } else {
             return redirect()->route('admin.blog.list');
         }
@@ -133,7 +135,7 @@ class BlogController extends Controller {
             $action             = !empty($idSeo)&&$type=='edit' ? 'edit' : 'create';
             /* upload image */
             $dataPath           = [];
-            if($request->hasFile('image')) {
+            if($language === 'vi' && $request->hasFile('image')) {
                 $name           = !empty($request->get('slug')) ? $request->get('slug') : time();
                 $fileName       = $name.'.'.config('image.extension');
                 $folderUpload   =  config('main_'.env('APP_NAME').'.google_cloud_storage.wallpapers');

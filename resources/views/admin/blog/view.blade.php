@@ -20,11 +20,27 @@
         <div class="pageAdminWithRightSidebar withRightSidebar">
             <div class="pageAdminWithRightSidebar_header" style="z-index:1000;position:relative;">
                 <div style="width:100%;margin-bottom:10px;">{{ $titlePage }}</div>
-                @include('admin.template.languageBox', [
-                    'item' => $item,
-                    'language' => $language,
-                    'routeName' => 'admin.blog.view',
-                ])
+                @if (!empty($switcherLanguages) && !empty($item->id))
+                    @include('admin.lang-ui.partials.localeBanner', [
+                        'languages' => $switcherLanguages,
+                        'statusMap' => $statusMap ?? [],
+                        'currentLang' => $currentLang ?? null,
+                        'locale' => $language ?? 'vi',
+                        'masterLocale' => $masterLocale ?? 'vi',
+                        'isMaster' => $isMaster ?? (($language ?? 'vi') === 'vi'),
+                        'publicPreviewUrl' => !empty($itemSeo->slug_full) ? url($itemSeo->slug_full) : null,
+                        'previewLabel' => 'Xem bài viết',
+                        'aiEnabled' => $aiEnabled ?? false,
+                        'showMasterHorizontalBtn' => true,
+                        'localeUrlBuilder' => fn (string $code) => route('admin.blog.view', ['id' => $item->id, 'language' => $code]),
+                    ])
+                @else
+                    @include('admin.template.languageBox', [
+                        'item' => $item,
+                        'language' => $language,
+                        'routeName' => 'admin.blog.view',
+                    ])
+                @endif
             </div>
             
             <!-- Error -->
@@ -89,7 +105,18 @@
                     <div class="customScrollBar-y">
                         <!-- Form Upload -->
                         <div class="pageAdminWithRightSidebar_main_rightSidebar_item">
-                            @include('admin.form.formImage')
+                            @if (($language ?? 'vi') === 'vi')
+                                @include('admin.form.formImage')
+                            @else
+                                <div class="entitySharedBox">
+                                    <div class="entitySharedBox_head">
+                                        <span class="entitySharedBox_title"><i class="fa-solid fa-lock"></i> Ảnh đại diện &amp; thiết lập dùng chung đồng bộ theo bản gốc VI</span>
+                                        @if (!empty($item->id))
+                                            <a class="entitySharedBox_link" href="{{ route('admin.blog.view', ['id' => $item->id, 'language' => 'vi']) }}">Mở bản gốc VI →</a>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         {{-- <!-- Form Slider -->
                         <div class="pageAdminWithRightSidebar_main_rightSidebar_item">
@@ -105,6 +132,16 @@
             </div>
         </div>
     </form>
+    @include('admin.entities._ai_translate_panel', [
+        'entityType' => 'article',
+        'entityId' => $item->id ?? 0,
+        'locale' => $language ?? 'vi',
+        'masterLocale' => $masterLocale ?? 'vi',
+        'isMaster' => $isMaster ?? (($language ?? 'vi') === 'vi'),
+        'aiEnabled' => $aiEnabled ?? false,
+        'aiConfigUrl' => $aiConfigUrl ?? route('admin.entities.ai.config'),
+        'horizontalTargetLocales' => $horizontalTargetLocales ?? [],
+    ])
 @endsection
 @push('modal')
     <!-- modal chọn sản phẩm viết bài -->

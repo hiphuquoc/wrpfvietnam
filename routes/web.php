@@ -190,6 +190,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('he-thong')->group(function ()
         Route::get('/getListProductChoose', [BlogController::class, 'getListProductChoose'])->name('admin.blog.getListProductChoose');
         Route::get('/callAIWritePerProduct', [BlogController::class, 'callAIWritePerProduct'])->name('admin.blog.callAIWritePerProduct');
     });
+        /* AI Translation for Blog & CategoryBlog (unified standard — GPT Luna 6.0) */
+        Route::prefix('entities')->group(function(){
+            Route::get('/ai/config', [\App\Http\Controllers\Admin\BlogAiController::class, 'config'])->name('admin.entities.ai.config');
+            Route::post('/ai/translate', [\App\Http\Controllers\Admin\BlogAiController::class, 'translate'])->name('admin.entities.ai.translate');
+            Route::post('/ai/translate-entity', [\App\Http\Controllers\Admin\BlogAiController::class, 'translateEntity'])->name('admin.entities.ai.translate-entity');
+            Route::post('/ai/translate-horizontal', [\App\Http\Controllers\Admin\BlogAiController::class, 'translateHorizontal'])->name('admin.entities.ai.translate-horizontal');
+            Route::post('/google/translate-field', [\App\Http\Controllers\Admin\BlogAiController::class, 'translateFieldGoogle'])->name('admin.entities.google.translate-field');
+        });
+
     /* ===== Order ===== */
     Route::prefix('order')->group(function(){
         Route::get('/', [OrderController::class, 'list'])->name('admin.order.list');
