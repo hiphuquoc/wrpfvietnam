@@ -9,7 +9,7 @@
             $cssFirstView       = $manifest['resources/sources/main/category-free-first-view.scss']['file'];
         @endphp
         <style type="text/css">
-            {!! file_get_contents(asset('build/' . $cssFirstView)) !!}
+            {!! is_file(public_path('build/' . $cssFirstView)) ? file_get_contents(public_path('build/' . $cssFirstView)) : '' !!}
         </style>
     @endif
 @endpush
