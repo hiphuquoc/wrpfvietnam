@@ -35,7 +35,7 @@ Trong file Blade, khóa `@context` viết `@@context` để Blade không biên d
 3. Đọc JSON-LD và đối chiếu loại schema với loại trang.
 4. Chạy `php artisan test --filter=Share`.
 
-Ảnh chia sẻ lấy theo thứ tự: ảnh SEO, ảnh của nội dung (`file_cloud`, ảnh sản phẩm, ảnh bìa, ảnh thư viện), rồi ảnh mặc định của site. Ảnh chỉ được chọn khi đọc được trên đĩa, trên tên miền public, hoặc trên kho ảnh đã cho phép. Đường dẫn thư viện dạng tên file được ghép với địa chỉ kho ảnh của site. Trang không còn nội dung thì trả 404. Sitemap chỉ giữ URL còn bản ghi nội dung.
+Ảnh chia sẻ lấy theo thứ tự: ảnh SEO, ảnh của nội dung (`file_cloud`, ảnh sản phẩm, ảnh bìa, ảnh thư viện), rồi ảnh mặc định của site. Ảnh chỉ được chọn khi đọc được trên đĩa, trên tên miền public, hoặc trên kho ảnh đã cho phép. Đường dẫn thư viện dạng tên file được ghép với địa chỉ kho ảnh của site. Trang không còn nội dung thì trả 404. Sitemap chỉ giữ URL còn bản ghi nội dung và loại trang có trang public. Hình nền miễn phí không có trang public nên không đưa vào sitemap.
 
 CSS đầu trang production được đọc từ file trong `public/build`, không tải lại qua URL HTTPS của chính site.
 

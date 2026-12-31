@@ -141,6 +141,15 @@ class ShareSchemaTest extends TestCase
     }
 
 
+    public function test_sitemap_skips_wallpapers_without_a_public_page(): void
+    {
+        $groups = (new \App\Services\Sitemap\SeoSitemapGenerator(false))->groups();
+        foreach (array_keys($groups) as $name) {
+            $type = preg_replace('/_[a-z]{2}$/', '', (string) $name) ?: (string) $name;
+            $this->assertNotSame('free_wallpaper_info', $type);
+        }
+    }
+
     public function test_blank_image_is_not_used_for_share_card(): void
     {
         if (! function_exists('imagecreatetruecolor')) {

@@ -11,4 +11,17 @@ return [
     'generate_on_miss' => (bool) env('SITEMAP_GENERATE_ON_MISS', true),
 
     'static_paths' => ['/'],
+
+    // Chỉ loại trang RoutingController render được. Hình nền miễn phí không có trang public trên site này.
+    'public_types' => [
+        'category_info',
+        'style_info',
+        'event_info',
+        'page_info',
+        'product_info',
+        'tag_info',
+        'category_blog',
+        'blog_info',
+        'trainer_info',
+    ],
 ];
