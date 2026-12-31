@@ -14,31 +14,10 @@
     @endif
 @endpush
 @push('headCustom')
-{{-- <!-- ===== START:: SCHEMA ===== -->
-    <!-- STRAT:: Organization Schema -->
-    @include('wallpaper.schema.organization')
-    <!-- END:: Organization Schema -->
-
-    <!-- STRAT:: Article Schema -->
-    @include('wallpaper.schema.article', compact('item'))
-    <!-- END:: Article Schema -->
-
-    <!-- STRAT:: Article Schema -->
-    @include('wallpaper.schema.creativeworkseries', compact('item'))
-    <!-- END:: Article Schema -->
-    
-    <!-- STRAT:: FAQ Schema -->
-    @include('wallpaper.schema.itemlist', ['data' => $categories])
-    <!-- END:: FAQ Schema -->
-
-    <!-- STRAT:: Title - Description - Social -->
     @include('wallpaper.schema.social', ['item' => $item, 'lowPrice' => 1, 'highPrice' => 5])
-    <!-- END:: Title - Description - Social -->
-
-    <!-- STRAT:: FAQ Schema -->
-    @include('wallpaper.schema.faq', ['data' => $item->faqs])
-    <!-- END:: FAQ Schema -->
-<!-- ===== END:: SCHEMA ===== --> --}}
+    @include('wallpaper.schema.organization')
+    @include('wallpaper.schema.article', compact('item'))
+    @include('wallpaper.schema.faq', ['data' => $item->faqs ?? []])
 @endpush
 @section('content')
     <!-- tiêu đề -->
