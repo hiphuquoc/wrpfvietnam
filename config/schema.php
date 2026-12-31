@@ -25,6 +25,7 @@ return [
         'tag_info' => 'listing',
         'product_info' => 'product',
         'event_info' => 'event',
+        'trainer_info' => 'profile',
         'wallpaper_info' => 'product',
         'free_wallpaper_info' => 'product',
     ],
