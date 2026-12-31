@@ -1,0 +1,31 @@
+<?php
+
+return [
+    'name' => 'WRPF Việt Nam',
+    'description' => 'Giải đấu powerlifting tại Việt Nam.',
+    'organization_type' => 'SportsOrganization',
+    'article_type' => 'Article',
+    'event_type' => 'SportsEvent',
+    'commerce_kind' => 'product',
+    'language' => 'vi',
+    'home_label' => 'Trang chủ',
+    'logo' => '',
+    'image' => '',
+    'email' => '',
+    'telephone' => '',
+    'address' => '',
+    'country' => 'VN',
+    'same_as' => [],
+    'kinds' => [
+        'home' => 'website',
+        'blog_info' => 'article',
+        'category_blog' => 'listing',
+        'company_info' => 'company',
+        'company_detail' => 'company',
+        'page_info' => 'website',
+        'tour_info' => 'tour',
+        'hotel_info' => 'hotel',
+        'product_info' => 'product',
+        'wallpaper_info' => 'product',
+    ],
+];
