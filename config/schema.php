@@ -9,7 +9,7 @@ return [
     'commerce_kind' => 'product',
     'language' => 'vi',
     'home_label' => 'Trang chủ',
-    'logo' => '',
+    'logo' => 'https://storage.googleapis.com/wrpfvietnam-new/storage/images/logo-wrpfvietnam.webp',
     'image' => '',
     'email' => '',
     'telephone' => '',
